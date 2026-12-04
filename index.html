@@ -474,6 +474,8 @@ function falaScr(done){phase='ui';hudShow(false);if(!saco.length)saco=FALAS.map(
  const f=(k,t,c)=>el('div',{class:'fl '+c},[el('img',{src:SRC[k],alt:''}),el('div',{class:'balao'},t)]);
  openScr(el('div',{class:'box'},[el('h2',{},'Antes do round '+R.round+'…'),f('p_gab',FALAS[i][0],''),f('p_ela',FALAS[i][1],'eu'),el('div',{class:'acts'},btn('▶ Vamos juntos!','',done))]));}
 function startRound(){
+ // As conversas são do Gabriel e do Meu Bem; Anthony e Isaac não exibem essas falas.
+ if(R.ch.id!=='gab'&&R.ch.id!=='ela'){beginRound();return}
  R.nextFala??=R.round+1+(Math.random()*2|0);
  if(R.round>=R.nextFala){R.nextFala=R.round+2+(Math.random()*3|0);falaScr(beginRound)}else beginRound()}
 function beginRound(){
